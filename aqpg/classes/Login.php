@@ -16,7 +16,8 @@ class Login extends DBConnection {
 		echo "<h1>Access Denied</h1> <a href='".base_url."'>Go Back.</a>";
 	}
 	public function login(){
-		extract($_POST);
+		$username = $_POST['username'] ?? '';
+		$password = $_POST['password'] ?? '';
 
 		$stmt = $this->conn->prepare("SELECT * from users where username = ? and password = ? ");
 		$password = md5($password);
@@ -42,7 +43,8 @@ class Login extends DBConnection {
 		}
 	}
 	function login_ruser(){
-		extract($_POST);
+		$email = $_POST['email'] ?? '';
+		$password = $_POST['password'] ?? '';
 		$stmt = $this->conn->prepare("SELECT * from registered_user_list where email = ? and `password` = ? and delete_flag = 0 ");
 		$password = md5($password);
 		$stmt->bind_param('ss',$email,$password);
@@ -72,7 +74,7 @@ class Login extends DBConnection {
 	}
 	public function logout_ruser(){
 		if($this->settings->sess_des()){
-			redirect('users');
+			redirect('users/');
 		}
 	}
 }

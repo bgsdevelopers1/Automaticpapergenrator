@@ -14,7 +14,33 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN a2enmod rewrite headers \
     && printf "ServerName localhost\n" > /etc/apache2/conf-available/servername.conf \
     && a2enconf servername \
-    && sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
+    && sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
+    && printf '%s\n' \
+        '<VirtualHost *:80>' \
+        '    ServerAdmin webmaster@localhost' \
+        '    DocumentRoot /var/www/html' \
+        '' \
+        '    <IfModule mod_rewrite.c>' \
+        '        RewriteEngine On' \
+        '        # Redirect directory requests without trailing slash using forwarded proto & Host' \
+        '        # so Apache behind a reverse proxy never leaks internal $PORT (e.g. :10000)' \
+        '        RewriteCond %{HTTP_HOST} !^$' \
+        '        RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d' \
+        '        RewriteCond %{REQUEST_URI} !/$' \
+        '        RewriteCond %{HTTP:X-Forwarded-Proto} ^https$ [NC]' \
+        '        RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]' \
+        '' \
+        '        RewriteCond %{HTTP_HOST} !^$' \
+        '        RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d' \
+        '        RewriteCond %{REQUEST_URI} !/$' \
+        '        RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]' \
+        '        RewriteRule ^ http://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]' \
+        '    </IfModule>' \
+        '' \
+        '    ErrorLog ${APACHE_LOG_DIR}/error.log' \
+        '    CustomLog ${APACHE_LOG_DIR}/access.log combined' \
+        '</VirtualHost>' \
+        > /etc/apache2/sites-available/000-default.conf
 
 # Production PHP settings so deprecation/notice warnings never break JSON AJAX responses
 RUN { \

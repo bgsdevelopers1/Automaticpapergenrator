@@ -15,8 +15,8 @@
             </ul>
         </div>
         <div>
-          <a href="./users" class="text-decoration-none text-reset"><b>User Login</b></a> | 
-          <a href="./admin" class="text-decoration-none text-reset"><b>Admin Panel</b></a>
+          <a href="./users/" class="text-decoration-none text-reset"><b>User Login</b></a> | 
+          <a href="./admin/" class="text-decoration-none text-reset"><b>Admin Panel</b></a>
         </div>
     </div>
 </nav>
