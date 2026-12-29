@@ -32,12 +32,12 @@
     }
   </style>
   <img src="<?= validate_image($_settings->info('logo')) ?>" alt="" id="sys-logo" class="img-thumbnail img-circle rounded-circle border border-4">
-  <h1 class="text-center text-white px-4 py-5" id="page-title"><b><?php echo $_settings->info('name') ?></b></h1>
+  <h1 class="text-center text-white px-4 py-5" id="page-title"><b><?php echo $_settings->info('name') ?> - User Login</b></h1>
 <div class="login-box">
   <!-- /.login-logo -->
   <div class="card card-outline card-primary my-2 rounded-0 shadow">
     <div class="card-body">
-      <p class="login-box-msg">Please enter your credentials</p>
+      <p class="login-box-msg">Please enter your registered email &amp; password</p>
       <form id="rlogin-form" action="" method="post">
         <div class="input-group mb-3">
           <input type="email" class="form-control" name="email" autofocus placeholder="Email">
@@ -62,8 +62,9 @@
           <div class="col-4">
             <button type="submit" class="btn btn-primary btn-block btn-flat btn-sm">Sign In</button>
           </div>
-          <div class="col-12 text-center">
-              <a href="./register.php">Create an Account</a>
+          <div class="col-12 text-center mt-2">
+              <a href="./register.php">Create an Account</a> |
+              <a href="<?php echo base_url ?>admin/login.php">Admin Login</a>
           </div>
         </div>
       </form>

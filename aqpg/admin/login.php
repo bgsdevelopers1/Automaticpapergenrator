@@ -50,7 +50,8 @@
         </div>
         <div class="row">
           <div class="col-8">
-            <a href="<?php echo base_url ?>">Go to Website</a>
+            <a href="<?php echo base_url ?>">Go to Website</a> |
+            <a href="<?php echo base_url ?>users/login.php">User Login</a>
           </div>
           <!-- /.col -->
           <div class="col-4">
