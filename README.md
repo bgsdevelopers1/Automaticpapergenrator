@@ -1,1 +1,1 @@
-# Automaticpapergenrator
+# automatic-question-paper-generator-system

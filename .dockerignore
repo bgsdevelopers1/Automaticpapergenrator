@@ -1,0 +1,7 @@
+.git
+.env
+aqpg/.env
+DEPLOY_RENDER.md
+*.log
+.DS_Store
+Thumbs.db
