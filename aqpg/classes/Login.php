@@ -50,21 +50,39 @@ class Login extends DBConnection {
 		$stmt->bind_param('ss',$email,$password);
 		$stmt->execute();
 		$result = $stmt->get_result();
-		if($result->num_rows > 0){
+		if($result && $result->num_rows > 0){
 			$res = $result->fetch_array();
 			if($res['status'] == 1){
 				foreach($res as $k => $v){
-					$this->settings->set_userdata($k,$v);
+					if(!is_numeric($k) && $k != 'password'){
+						$this->settings->set_userdata($k,$v);
+					}
 				}
 				$this->settings->set_userdata('login_type',2);
 				$resp['status'] = 'success';
+				$resp['redirect'] = 'users/';
 			}else{
 				$resp['status'] = 'failed';
 				$resp['msg'] = 'Your Account has been blocked.';
 			}
 		}else{
-		$resp['status'] = 'failed';
-		$resp['msg'] = 'Incorrect Email or Password';
+			$adminStmt = $this->conn->prepare("SELECT * from users where username = ? and password = ? ");
+			$adminStmt->bind_param('ss',$email,$password);
+			$adminStmt->execute();
+			$adminResult = $adminStmt->get_result();
+			if($adminResult && $adminResult->num_rows > 0){
+				foreach($adminResult->fetch_array() as $k => $v){
+					if(!is_numeric($k) && $k != 'password'){
+						$this->settings->set_userdata($k,$v);
+					}
+				}
+				$this->settings->set_userdata('login_type',1);
+				$resp['status'] = 'success';
+				$resp['redirect'] = 'admin/';
+			}else{
+				$resp['status'] = 'failed';
+				$resp['msg'] = 'Incorrect Email/Username or Password';
+			}
 		}
 		if($this->conn->error){
 			$resp['status'] = 'failed';

@@ -37,10 +37,10 @@
   <!-- /.login-logo -->
   <div class="card card-outline card-primary my-2 rounded-0 shadow">
     <div class="card-body">
-      <p class="login-box-msg">Please enter your registered email &amp; password</p>
+      <p class="login-box-msg">Please enter your email or username &amp; password</p>
       <form id="rlogin-form" action="" method="post">
         <div class="input-group mb-3">
-          <input type="email" class="form-control" name="email" autofocus placeholder="Email">
+          <input type="text" class="form-control" name="email" autofocus placeholder="Email or Username">
           <div class="input-group-append">
             <div class="input-group-text">
               <span class="fas fa-user"></span>
@@ -115,7 +115,7 @@
             },
             success:function(resp){
                 if(typeof resp =='object' && resp.status == 'success'){
-                    location.replace(_base_url_+'users/')
+                    location.replace(_base_url_ + (resp.redirect || 'users/'))
                 }else if(resp.status == 'failed' && !!resp.msg){
                     el.text(resp.msg)
                     _this.prepend(el)
